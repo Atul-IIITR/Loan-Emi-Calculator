@@ -1,11 +1,11 @@
 // =============================================================
 // emi.js
-// EMI calculation ka pura logic yahan hai (pure functions).
-// Isko server se alag isliye rakha taaki test/reuse aasaan ho.
+// All the EMI calculation logic lives here (pure functions).
+// Kept separate from the server so it is easy to test and reuse.
 // =============================================================
 
 /**
- * Input values ko validate karta hai.
+ * Validates the input values.
  * @param {object} input - { amount, annualRate, tenureMonths }
  * @returns {{ valid: boolean, errors: object }}
  */
@@ -13,53 +13,53 @@ export function validateLoanInput({ amount, annualRate, tenureMonths }) {
   const errors = {};
 
   // --- Loan amount ---
-  // Number hona chahiye, positive ho, aur bahut bada na ho.
+  // Must be a number, positive, and not unreasonably large.
   if (amount === undefined || amount === null || amount === "") {
-    errors.amount = "Loan amount zaroori hai";
+    errors.amount = "Loan amount is required";
   } else if (!Number.isFinite(Number(amount))) {
-    errors.amount = "Loan amount ek valid number hona chahiye";
+    errors.amount = "Loan amount must be a valid number";
   } else if (Number(amount) <= 0) {
-    errors.amount = "Loan amount 0 se bada hona chahiye";
+    errors.amount = "Loan amount must be greater than 0";
   } else if (Number(amount) > 1_000_000_000) {
-    errors.amount = "Loan amount bahut zyada hai (max 100 crore)";
+    errors.amount = "Loan amount is too large (max 100 crore)";
   }
 
   // --- Interest rate (annual %) ---
-  // 0% allowed hai (interest-free loan), par negative nahi.
+  // 0% is allowed (interest-free loan), but negative is not.
   if (annualRate === undefined || annualRate === null || annualRate === "") {
-    errors.annualRate = "Interest rate zaroori hai";
+    errors.annualRate = "Interest rate is required";
   } else if (!Number.isFinite(Number(annualRate))) {
-    errors.annualRate = "Interest rate ek valid number hona chahiye";
+    errors.annualRate = "Interest rate must be a valid number";
   } else if (Number(annualRate) < 0) {
-    errors.annualRate = "Interest rate negative nahi ho sakti";
+    errors.annualRate = "Interest rate cannot be negative";
   } else if (Number(annualRate) > 100) {
-    errors.annualRate = "Interest rate 100% se kam honi chahiye";
+    errors.annualRate = "Interest rate must be less than 100%";
   }
 
   // --- Tenure (months) ---
-  // Whole number mahine, kam se kam 1.
+  // Whole number of months, at least 1.
   if (tenureMonths === undefined || tenureMonths === null || tenureMonths === "") {
-    errors.tenureMonths = "Tenure zaroori hai";
+    errors.tenureMonths = "Tenure is required";
   } else if (!Number.isFinite(Number(tenureMonths))) {
-    errors.tenureMonths = "Tenure ek valid number hona chahiye";
+    errors.tenureMonths = "Tenure must be a valid number";
   } else if (Number(tenureMonths) <= 0) {
-    errors.tenureMonths = "Tenure 0 se bada hona chahiye";
+    errors.tenureMonths = "Tenure must be greater than 0";
   } else if (!Number.isInteger(Number(tenureMonths))) {
-    errors.tenureMonths = "Tenure pure mahine (whole number) mein hona chahiye";
+    errors.tenureMonths = "Tenure must be a whole number of months";
   } else if (Number(tenureMonths) > 600) {
-    errors.tenureMonths = "Tenure 600 mahine (50 saal) se kam hona chahiye";
+    errors.tenureMonths = "Tenure must be less than 600 months (50 years)";
   }
 
   return { valid: Object.keys(errors).length === 0, errors };
 }
 
 /**
- * EMI, total interest aur total payment calculate karta hai.
+ * Calculates EMI, total interest and total payment.
  * Formula: EMI = P * r * (1+r)^n / ((1+r)^n - 1)
  *   P = principal (loan amount)
  *   r = monthly interest rate = annualRate / 12 / 100
  *   n = tenure in months
- * Agar rate 0% hai to EMI = P / n (simple division).
+ * If the rate is 0%, EMI = P / n (simple division).
  *
  * @param {object} input - { amount, annualRate, tenureMonths }
  * @returns {object} calculation result
@@ -71,7 +71,7 @@ export function calculateEmi({ amount, annualRate, tenureMonths }) {
 
   let emi;
   if (monthlyRate === 0) {
-    // Interest-free loan: seedha principal ko mahino mein baant do.
+    // Interest-free loan: simply split the principal across the months.
     emi = P / n;
   } else {
     const pow = Math.pow(1 + monthlyRate, n);
@@ -88,13 +88,13 @@ export function calculateEmi({ amount, annualRate, tenureMonths }) {
     principal: round2(P),
     tenureMonths: n,
     annualRate: Number(annualRate),
-    // Amortization schedule — har mahine principal vs interest ka breakdown.
+    // Amortization schedule — the principal vs interest breakdown for each month.
     schedule: buildSchedule(P, monthlyRate, n, emi),
   };
 }
 
 /**
- * Month-by-month amortization schedule banata hai.
+ * Builds the month-by-month amortization schedule.
  */
 function buildSchedule(principal, monthlyRate, n, emi) {
   const schedule = [];
@@ -104,7 +104,7 @@ function buildSchedule(principal, monthlyRate, n, emi) {
     const interestPart = balance * monthlyRate;
     let principalPart = emi - interestPart;
 
-    // Aakhri mahine mein chhoti rounding ki wajah se balance adjust kar dete hain.
+    // In the last month, adjust for any small rounding difference in the balance.
     if (month === n) {
       principalPart = balance;
     }
@@ -122,7 +122,7 @@ function buildSchedule(principal, monthlyRate, n, emi) {
   return schedule;
 }
 
-// 2 decimal places tak round karne ka helper.
+// Helper to round to 2 decimal places.
 function round2(num) {
   return Math.round((num + Number.EPSILON) * 100) / 100;
 }

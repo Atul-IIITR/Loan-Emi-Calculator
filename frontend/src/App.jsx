@@ -1,12 +1,12 @@
 import EmiCalculator from "./components/EmiCalculator.jsx";
 
-// App — bas EMI calculator component ko render karta hai.
+// App — simply renders the EMI calculator component.
 export default function App() {
   return (
     <div className="page">
       <header className="page__header">
         <h1>Loan EMI Calculator</h1>
-        <p>Amount, interest rate aur tenure daalo — monthly EMI aur total interest paao.</p>
+        <p>Enter the amount, interest rate and tenure to get your monthly EMI and total interest.</p>
       </header>
 
       <main>

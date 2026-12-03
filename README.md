@@ -1,22 +1,22 @@
 # Loan EMI Calculator 💰
 
-Ek chhota **full-stack Loan EMI Calculator** — **React** frontend aur **Node (Express)** backend ke saath.
-User loan amount, interest rate aur tenure daalta hai, aur use **monthly EMI** + **total interest** mil jaata hai.
+A small **full-stack Loan EMI Calculator** — built with a **React** frontend and a **Node (Express)** backend.
+The user enters the loan amount, interest rate and tenure, and gets the **monthly EMI** plus the **total interest**.
 
-> Credit Samadhaan assignment (Stage 2) ke liye banaya gaya.
-> Role **Backend Developer** hai, isliye EMI ki calculation aur validation **Node backend** par ki gayi hai, aur React frontend usse API se baat karta hai.
+> Built for the Credit Samadhaan assignment (Stage 2).
+> The role is **Backend Developer**, so the EMI calculation and validation are done on the **Node backend**, and the React frontend talks to it over an API.
 
 ---
 
 ## ✨ Features
 
-- **3 inputs**: Loan Amount, Interest Rate (% per year), Tenure (Years ya Months — toggle se).
-- **Do jagah validation**:
-  - Client-side (React) — turant feedback ke liye.
-  - Server-side (Node) — asli/bharosemand validation.
+- **3 inputs**: Loan Amount, Interest Rate (% per year), Tenure (Years or Months — via a toggle).
+- **Validation in two places**:
+  - Client-side (React) — for instant feedback.
+  - Server-side (Node) — the real, trusted validation.
 - **Output**: Monthly EMI, Total Interest, Total Payment.
 - **Bonus**: Month-by-month amortization breakdown (principal vs interest vs balance).
-- Indian currency format (₹) aur responsive, polished UI.
+- Indian currency format (₹) and a responsive, polished UI.
 
 ---
 
@@ -30,7 +30,7 @@ r = Monthly interest rate = (annual rate / 12 / 100)
 n = Tenure in months
 ```
 
-Agar interest rate **0%** hai, to `EMI = P / n`.
+If the interest rate is **0%**, then `EMI = P / n`.
 
 ---
 
@@ -39,7 +39,7 @@ Agar interest rate **0%** hai, to `EMI = P / n`.
 ```
 loan-emi-calculator/
 ├── backend/
-│   ├── emi.js        # EMI calculation + validation ka pura logic (pure functions)
+│   ├── emi.js        # All EMI calculation + validation logic (pure functions)
 │   ├── server.js     # Express server + /api/calculate route
 │   └── package.json
 ├── frontend/
@@ -49,16 +49,16 @@ loan-emi-calculator/
 │   │   ├── main.jsx
 │   │   └── styles.css
 │   ├── index.html
-│   ├── vite.config.js   # /api ko backend par proxy karta hai
+│   ├── vite.config.js   # Proxies /api to the backend
 │   └── package.json
 └── README.md
 ```
 
 ---
 
-## 🚀 Kaise Chalayein (Run Locally)
+## 🚀 How to Run (Run Locally)
 
-Do terminal chahiye — ek backend ke liye, ek frontend ke liye.
+You need two terminals — one for the backend and one for the frontend.
 
 ### 1) Backend (Node + Express) — port 5000
 
@@ -78,9 +78,9 @@ npm install
 npm run dev
 ```
 
-Ab browser mein kholo: **http://localhost:5173**
+Now open in your browser: **http://localhost:5173**
 
-> Vite dev server `/api` wali requests ko apne aap backend (`localhost:5000`) par bhej deta hai, isliye alag se CORS setup ki zaroorat nahi.
+> The Vite dev server automatically forwards `/api` requests to the backend (`localhost:5000`), so no separate CORS setup is needed.
 
 ---
 
@@ -104,23 +104,23 @@ Ab browser mein kholo: **http://localhost:5173**
 {
   "success": true,
   "result": {
-    "emi": 10505.08,
-    "totalInterest": 130304.8,
-    "totalPayment": 630304.8,
+    "emi": 10500.93,
+    "totalInterest": 130055.84,
+    "totalPayment": 630055.84,
     "principal": 500000,
     "tenureMonths": 60,
     "annualRate": 9.5,
-    "schedule": [ { "month": 1, "emi": 10505.08, "principalPart": 6546.75, "interestPart": 3958.33, "balance": 493453.25 }, "..." ]
+    "schedule": [ { "month": 1, "emi": 10500.93, "principalPart": 6542.6, "interestPart": 3958.33, "balance": 493457.4 }, "..." ]
   }
 }
 ```
 
-**Validation fail hone par (HTTP 400):**
+**When validation fails (HTTP 400):**
 
 ```json
 {
   "success": false,
-  "errors": { "amount": "Loan amount 0 se bada hona chahiye" }
+  "errors": { "amount": "Loan amount must be greater than 0" }
 }
 ```
 
@@ -131,8 +131,8 @@ Ab browser mein kholo: **http://localhost:5173**
 | Field          | Rule                                              |
 |----------------|---------------------------------------------------|
 | Loan Amount    | Positive number, max 100 crore                    |
-| Interest Rate  | 0–100 (%), negative allowed nahi                  |
-| Tenure         | Whole number, > 0, max 600 months (50 saal)       |
+| Interest Rate  | 0–100 (%), negatives not allowed                  |
+| Tenure         | Whole number, > 0, max 600 months (50 years)      |
 
 ---
 
@@ -140,11 +140,11 @@ Ab browser mein kholo: **http://localhost:5173**
 
 - **Frontend:** React 18 + Vite
 - **Backend:** Node.js + Express
-- **Styling:** Plain CSS (koi UI library nahi)
+- **Styling:** Plain CSS (no UI library)
 
 ---
 
 ## 📝 Notes
 
-- Calculation ka logic `backend/emi.js` mein pure functions ke roop mein hai, taaki test/reuse aasaan rahe.
-- EMI calculation backend par hoti hai (backend role ke hisaab se), frontend sirf UI aur quick validation sambhalta hai.
+- The calculation logic lives in `backend/emi.js` as pure functions, so it is easy to test and reuse.
+- The EMI calculation happens on the backend (in line with the backend role); the frontend only handles the UI and quick validation.

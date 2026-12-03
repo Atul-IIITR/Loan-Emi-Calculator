@@ -2,8 +2,8 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 // Vite config.
-// /api wali requests ko backend (localhost:5000) par proxy kar dete hain,
-// taaki dev mein CORS/port ki dikkat na ho.
+// Proxy /api requests to the backend (localhost:5000),
+// so there are no CORS/port issues during development.
 export default defineConfig({
   plugins: [react()],
   server: {

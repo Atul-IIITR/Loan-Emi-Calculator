@@ -1,6 +1,6 @@
 /* ============================================================
-   styles.css — pura UI styling. Plain CSS, koi library nahi.
-   Mobile par bhi theek dikhne ke liye responsive rakha hai.
+   styles.css — all of the UI styling. Plain CSS, no libraries.
+   Kept responsive so it looks fine on mobile too.
    ============================================================ */
 
 :root {
@@ -116,7 +116,7 @@ body {
   font-weight: 500;
 }
 
-/* Tenure input + Years/Months toggle ek row mein */
+/* Tenure input + Years/Months toggle in one row */
 .tenure-row {
   display: flex;
   gap: 10px;

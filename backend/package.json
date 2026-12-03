@@ -1,7 +1,7 @@
 {
   "name": "loan-emi-backend",
   "version": "1.0.0",
-  "description": "Loan EMI Calculator ka Node + Express backend (EMI calculation + validation)",
+  "description": "Node + Express backend for the Loan EMI Calculator (EMI calculation + validation)",
   "main": "server.js",
   "type": "module",
   "scripts": {

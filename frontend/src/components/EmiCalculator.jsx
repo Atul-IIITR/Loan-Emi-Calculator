@@ -2,33 +2,33 @@ import { useState } from "react";
 
 // =============================================================
 // EmiCalculator
-// Yeh component form dikhata hai, client-side validation karta hai,
-// phir backend API (/api/calculate) ko call karke result dikhata hai.
+// This component renders the form, does client-side validation,
+// then calls the backend API (/api/calculate) and shows the result.
 // =============================================================
 
-// Client-side validation — backend wali validation ka chhota mirror,
-// taaki user ko turant feedback mile (API call se pehle).
+// Client-side validation — a small mirror of the backend validation,
+// so the user gets instant feedback (before the API call).
 function validate({ amount, annualRate, tenure }) {
   const errors = {};
 
   const amt = Number(amount);
-  if (amount === "") errors.amount = "Loan amount daalo";
-  else if (!Number.isFinite(amt) || amt <= 0) errors.amount = "Amount 0 se bada number ho";
+  if (amount === "") errors.amount = "Enter a loan amount";
+  else if (!Number.isFinite(amt) || amt <= 0) errors.amount = "Amount must be a number greater than 0";
 
   const rate = Number(annualRate);
-  if (annualRate === "") errors.annualRate = "Interest rate daalo";
-  else if (!Number.isFinite(rate) || rate < 0) errors.annualRate = "Rate 0 ya usse zyada ho";
-  else if (rate > 100) errors.annualRate = "Rate 100% se kam ho";
+  if (annualRate === "") errors.annualRate = "Enter an interest rate";
+  else if (!Number.isFinite(rate) || rate < 0) errors.annualRate = "Rate must be 0 or more";
+  else if (rate > 100) errors.annualRate = "Rate must be less than 100%";
 
   const ten = Number(tenure);
-  if (tenure === "") errors.tenure = "Tenure daalo";
-  else if (!Number.isFinite(ten) || ten <= 0) errors.tenure = "Tenure 0 se bada ho";
-  else if (!Number.isInteger(ten)) errors.tenure = "Tenure pura number (whole) ho";
+  if (tenure === "") errors.tenure = "Enter a tenure";
+  else if (!Number.isFinite(ten) || ten <= 0) errors.tenure = "Tenure must be greater than 0";
+  else if (!Number.isInteger(ten)) errors.tenure = "Tenure must be a whole number";
 
   return errors;
 }
 
-// Number ko Indian currency format (₹) mein dikhane ke liye.
+// Formats a number as Indian currency (₹).
 const inr = (num) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -37,9 +37,9 @@ const inr = (num) =>
   }).format(num);
 
 export default function EmiCalculator() {
-  // Form ki values (string mein rakhte hain taaki input control rahe).
+  // Form values (kept as strings so the inputs stay controlled).
   const [form, setForm] = useState({ amount: "", annualRate: "", tenure: "" });
-  const [tenureUnit, setTenureUnit] = useState("years"); // "years" ya "months"
+  const [tenureUnit, setTenureUnit] = useState("years"); // "years" or "months"
 
   const [errors, setErrors] = useState({});
   const [result, setResult] = useState(null);
@@ -47,7 +47,7 @@ export default function EmiCalculator() {
   const [loading, setLoading] = useState(false);
   const [showSchedule, setShowSchedule] = useState(false);
 
-  // Kisi bhi field ke change hone par value update karo + us field ka error hatao.
+  // When any field changes, update its value and clear that field's error.
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -71,11 +71,11 @@ export default function EmiCalculator() {
     }
     setErrors({});
 
-    // 2) Tenure ko mahino mein convert karo (backend months expect karta hai).
+    // 2) Convert tenure to months (the backend expects months).
     const tenureMonths =
       tenureUnit === "years" ? Number(form.tenure) * 12 : Number(form.tenure);
 
-    // 3) Backend API call
+    // 3) Call the backend API
     try {
       setLoading(true);
       const res = await fetch("/api/calculate", {
@@ -91,16 +91,16 @@ export default function EmiCalculator() {
       const data = await res.json();
 
       if (!res.ok || !data.success) {
-        // Backend se aayi validation errors ko bhi dikha do.
+        // Also show any validation errors returned by the backend.
         if (data.errors) setErrors(data.errors);
-        setApiError("Calculation nahi ho payi. Inputs check karo.");
+        setApiError("Could not calculate. Please check your inputs.");
         return;
       }
 
       setResult(data.result);
       setShowSchedule(false);
     } catch (err) {
-      setApiError("Server se connect nahi ho paaya. Kya backend chal raha hai?");
+      setApiError("Could not connect to the server. Is the backend running?");
     } finally {
       setLoading(false);
     }
@@ -221,7 +221,7 @@ export default function EmiCalculator() {
             {result.tenureMonths} months
           </p>
 
-          {/* Amortization schedule — chhupa hua, button se khulta hai */}
+          {/* Amortization schedule — hidden, opened with the button */}
           <button
             type="button"
             className="btn btn--ghost btn--small"
