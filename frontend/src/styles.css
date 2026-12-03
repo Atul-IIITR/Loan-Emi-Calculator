@@ -1,0 +1,322 @@
+/* ============================================================
+   styles.css — pura UI styling. Plain CSS, koi library nahi.
+   Mobile par bhi theek dikhne ke liye responsive rakha hai.
+   ============================================================ */
+
+:root {
+  --bg: #0f172a;
+  --bg-2: #1e293b;
+  --card: #ffffff;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --error: #dc2626;
+  --success: #059669;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(160deg, #0f172a 0%, #312e81 100%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.page__header {
+  text-align: center;
+  color: #e2e8f0;
+  margin-bottom: 28px;
+}
+
+.page__header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.page__header p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 1rem;
+}
+
+.page__footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  margin-top: 32px;
+}
+
+/* ---------------- Calculator card ---------------- */
+.calc {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.calc__form {
+  display: grid;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.input--error {
+  border-color: var(--error);
+}
+
+.input--error:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.error-text {
+  color: var(--error);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* Tenure input + Years/Months toggle ek row mein */
+.tenure-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.tenure-row .input {
+  flex: 1;
+}
+
+.toggle {
+  display: flex;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.toggle__btn {
+  border: none;
+  background: #f1f5f9;
+  padding: 0 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toggle__btn--active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ---------------- Buttons ---------------- */
+.calc__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.btn {
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.08s, background 0.15s, opacity 0.15s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: #fff;
+  flex: 1;
+}
+
+.btn--primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--ghost {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+.btn--ghost:hover {
+  background: #e2e8f0;
+}
+
+.btn--small {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  margin-top: 16px;
+}
+
+.api-error {
+  color: var(--error);
+  font-size: 0.88rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* ---------------- Result ---------------- */
+.result {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border);
+  animation: fade 0.25s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.result-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.result-card--highlight {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  border: none;
+  color: #fff;
+}
+
+.result-card__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.result-card__value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.result__meta {
+  margin: 16px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------------- Schedule table ---------------- */
+.table-wrap {
+  margin-top: 14px;
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.schedule {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.schedule thead th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  padding: 10px 12px;
+  text-align: right;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.schedule thead th:first-child {
+  text-align: left;
+}
+
+.schedule tbody td {
+  padding: 8px 12px;
+  text-align: right;
+  border-top: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.schedule tbody td:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+
+.schedule tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 560px) {
+  .result__cards {
+    grid-template-columns: 1fr;
+  }
+  .calc {
+    padding: 20px;
+  }
+}

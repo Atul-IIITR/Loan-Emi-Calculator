@@ -1,0 +1,17 @@
+{
+  "name": "loan-emi-backend",
+  "version": "1.0.0",
+  "description": "Loan EMI Calculator ka Node + Express backend (EMI calculation + validation)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["emi", "loan", "calculator", "node", "express"],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
